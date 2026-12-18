@@ -5,17 +5,18 @@ const DEFENDER_WIDTH     = 45; // width  of the defender sprite (triangle) in px
 const DEFENDER_HEIGHT    = 15; // height of the defender sprite (triangle) in px
 const CANNON_LENGTH      = 10; // length of the cannon (vertical line) in px
 
-const ALIEN_SHIP_RADIUS = 15; // radius of an alien ship (ball) in px
-const ALIEN_SHIP_SPEED  = 20; // alien ship movement per second in px
-const ALIEN_SHIP_ACCELERATION = 1; // increase in alien ship speed per second squared in px
+const ALIEN_SHIP_WIDTH        = 30; // width of an alien ship in px
+const ALIEN_SHIP_HEIGHT       = 20; // height of an alien ship in px
+const ALIEN_SHIP_SPEED        = 20; // alien ship movement per second in px
+const ALIEN_SHIP_ACCELERATION = 1;  // increase in alien ship speed per second squared in px
 
 const SHOT_LENGTH =  12; // length of a shot in px
 const SHOT_SPEED  = 360; // shot movement per second in px
 
-let canvas    = null;
-let context2d = null;
+let canvas                = null;
+let context2d             = null;
 let aliensShotDownDisplay = null;
-let aliensShotDown = 0;
+let aliensShotDown        = 0;
 
 let defenderLeft = 50; // current horizontal position of the defender in percent of the game area
 
@@ -90,7 +91,7 @@ function initAlienShips( canvas ) {
 
         const alienShip = {
             x: canvas.width      * i / 4,
-            y: ALIEN_SHIP_RADIUS * 2
+            y: ALIEN_SHIP_HEIGHT
         };
 
         alienShipArray.push( alienShip );
@@ -99,7 +100,7 @@ function initAlienShips( canvas ) {
 
 
 /*
- * Draws all alien ships as filled balls.
+ * Draws all alien ships as filled ellipses.
  */
 function drawAlienShips( ctx ) {
 
@@ -108,7 +109,15 @@ function drawAlienShips( ctx ) {
     alienShipArray.forEach( function ( ship ) {
 
         ctx.beginPath();
-        ctx.arc( ship.x, ship.y, ALIEN_SHIP_RADIUS, 0, Math.PI * 2 );
+        ctx.ellipse(
+            ship.x,
+            ship.y,
+            ALIEN_SHIP_WIDTH  / 2,
+            ALIEN_SHIP_HEIGHT / 2,
+            0,
+            0,
+            Math.PI * 2
+        );
         ctx.fill();
     });
 }
@@ -184,10 +193,10 @@ function handleShotHits( canvas ) {
 
         const hitShip = alienShipArray.find( function ( ship ) {
 
-            return shot.x >= ship.x - ALIEN_SHIP_RADIUS &&
-                   shot.x <= ship.x + ALIEN_SHIP_RADIUS &&
-                   shot.y <= ship.y + ALIEN_SHIP_RADIUS &&
-                   shot.y + SHOT_LENGTH >= ship.y - ALIEN_SHIP_RADIUS;
+            return shot.x >= ship.x - ALIEN_SHIP_WIDTH / 2 &&
+                   shot.x <= ship.x + ALIEN_SHIP_WIDTH / 2 &&
+                   shot.y <= ship.y + ALIEN_SHIP_HEIGHT / 2 &&
+                   shot.y + SHOT_LENGTH >= ship.y - ALIEN_SHIP_HEIGHT / 2;
         });
 
         if ( hitShip === undefined ) {
@@ -202,12 +211,12 @@ function handleShotHits( canvas ) {
 
         while ( newX === hitShip.x ) {
 
-            newX = ALIEN_SHIP_RADIUS +
-                   Math.random() * ( canvas.width - 2 * ALIEN_SHIP_RADIUS );
+            newX = ALIEN_SHIP_WIDTH / 2 +
+                   Math.random() * ( canvas.width - ALIEN_SHIP_WIDTH );
         }
 
         hitShip.x = newX;
-        hitShip.y = -2 * ALIEN_SHIP_RADIUS;
+        hitShip.y = -ALIEN_SHIP_HEIGHT;
 
         return false;
     });
@@ -243,7 +252,7 @@ function gameLoop( timestamp ) {
 
     alienShipArray.forEach( function ( ship ) {
 
-        if ( ship.y + ALIEN_SHIP_RADIUS >= canvas.height ) {
+        if ( ship.y + ALIEN_SHIP_HEIGHT / 2 >= canvas.height ) {
 
             gameOver = true;
         }
