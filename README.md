@@ -2,8 +2,8 @@
 
 <br>
 
-This repository contains the source code for a web app that implements a simple browser game;
-you can try out the game directly using the link provided below.
+This repository contains the source code for a web app that implements a simple retro game from the early 1980s;
+you can try out the game directly in your browser using the link provided below.
 The implementation uses only HTML, JavaScript, and CSS, with no external libraries.
 It is a very simple game, because the VIC-20 had very few resources.
 
