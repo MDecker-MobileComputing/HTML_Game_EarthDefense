@@ -18,6 +18,10 @@ The [wiki belonging to this repository](../../wiki) also contains some informati
 
 <br>
 
+![Screenshot](screenshot.png)
+
+<br>
+
 ----
 
 ## License ##
