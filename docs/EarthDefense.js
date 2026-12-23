@@ -7,6 +7,8 @@ const CANNON_LENGTH      = 10; // length of the cannon (vertical line) in px
 
 const ALIEN_SHIP_WIDTH        = 30; // width of an alien ship in px
 const ALIEN_SHIP_HEIGHT       = 20; // height of an alien ship in px
+const ALIEN_SHIP_WING_SPAN    = 14; // additional width of each wing in px
+const ALIEN_SHIP_WING_HEIGHT  = 16; // height of each wing in px
 const ALIEN_SHIP_SPEED        = 20; // alien ship movement per second in px
 const ALIEN_SHIP_ACCELERATION = 1;  // increase in alien ship speed per second squared in px
 
@@ -100,7 +102,7 @@ function initAlienShips( canvas ) {
 
 
 /*
- * Draws all alien ships as filled ellipses.
+ * Draws all alien ships with a central body and wings on both sides.
  */
 function drawAlienShips( ctx ) {
 
@@ -108,18 +110,60 @@ function drawAlienShips( ctx ) {
 
     alienShipArray.forEach( function ( ship ) {
 
-        ctx.beginPath();
-        ctx.ellipse(
-            ship.x,
-            ship.y,
-            ALIEN_SHIP_WIDTH  / 2,
-            ALIEN_SHIP_HEIGHT / 2,
-            0,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
+        drawAlienShip( ctx, ship );
     });
+}
+
+
+/*
+ * Draws one alien ship with wings and a central elliptical body.
+ */
+function drawAlienShip( ctx, ship ) {
+
+    drawAlienWing( ctx, ship, -1 );
+    drawAlienWing( ctx, ship,  1 );
+
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.ellipse(
+        ship.x,
+        ship.y,
+        ALIEN_SHIP_WIDTH  / 2,
+        ALIEN_SHIP_HEIGHT / 2,
+        0,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+}
+
+
+/*
+ * Draws one triangular wing on the left or right side of an alien ship.
+ */
+function drawAlienWing( ctx, ship, side ) {
+
+    const bodyEdgeX = ship.x + side * ALIEN_SHIP_WIDTH / 2;
+    const wingTipX  = bodyEdgeX + side * ALIEN_SHIP_WING_SPAN;
+    const wingTopY  = ship.y - ALIEN_SHIP_WING_HEIGHT / 2;
+    const wingBottomY = ship.y + ALIEN_SHIP_WING_HEIGHT / 2;
+
+    ctx.fillStyle = "#69A7FF";
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo( bodyEdgeX, wingTopY );
+    ctx.lineTo( wingTipX,  wingTopY + 3 );
+    ctx.lineTo( wingTipX,  wingBottomY - 3 );
+    ctx.lineTo( bodyEdgeX, wingBottomY );
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo( bodyEdgeX, ship.y );
+    ctx.lineTo( wingTipX, ship.y );
+    ctx.stroke();
 }
 
 
@@ -193,8 +237,8 @@ function handleShotHits( canvas ) {
 
         const hitShip = alienShipArray.find( function ( ship ) {
 
-            return shot.x >= ship.x - ALIEN_SHIP_WIDTH / 2 &&
-                   shot.x <= ship.x + ALIEN_SHIP_WIDTH / 2 &&
+            return shot.x >= ship.x - ALIEN_SHIP_WIDTH  / 2 - ALIEN_SHIP_WING_SPAN &&
+                   shot.x <= ship.x + ALIEN_SHIP_WIDTH  / 2 + ALIEN_SHIP_WING_SPAN &&
                    shot.y <= ship.y + ALIEN_SHIP_HEIGHT / 2 &&
                    shot.y + SHOT_LENGTH >= ship.y - ALIEN_SHIP_HEIGHT / 2;
         });
@@ -211,8 +255,9 @@ function handleShotHits( canvas ) {
 
         while ( newX === hitShip.x ) {
 
-            newX = ALIEN_SHIP_WIDTH / 2 +
-                   Math.random() * ( canvas.width - ALIEN_SHIP_WIDTH );
+            const shipHalfWidth = ALIEN_SHIP_WIDTH / 2 + ALIEN_SHIP_WING_SPAN;
+            newX = shipHalfWidth +
+                   Math.random() * ( canvas.width - 2 * shipHalfWidth );
         }
 
         hitShip.x = newX;
