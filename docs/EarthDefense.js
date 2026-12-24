@@ -75,6 +75,7 @@ function handleControlClick( event ) {
 function redrawGameArea( canvas, ctx ) {
 
     ctx.clearRect( 0, 0, canvas.width, canvas.height );
+
     drawAlienShips( ctx );
     drawDefender( canvas, ctx );
     drawShots( ctx );
@@ -91,9 +92,9 @@ function initAlienShips( canvas ) {
     for ( let i = 1; i <= 3; i++ ) {
 
         const alienShip = {
-            x: canvas.width      * i / 4,
-            y: ALIEN_SHIP_HEIGHT
-        };
+                            x: canvas.width      * i / 4,
+                            y: ALIEN_SHIP_HEIGHT
+                          };
 
         alienShipArray.push( alienShip );
     }
@@ -146,10 +147,10 @@ function drawAlienFoot( ctx, ship, side ) {
     ctx.strokeStyle = "#fff";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo( ship.x + side * 6, ship.y + 4 );
-    ctx.lineTo( ship.x + side * 10, footY );
-    ctx.moveTo( ship.x + side * 7, footY );
-    ctx.lineTo( ship.x + side * 13, footY );
+    ctx.moveTo( ship.x + side * 6 , ship.y + 4 );
+    ctx.lineTo( ship.x + side * 10, footY      );
+    ctx.moveTo( ship.x + side * 7 , footY      );
+    ctx.lineTo( ship.x + side * 13, footY      );
     ctx.stroke();
 }
 
@@ -177,7 +178,7 @@ function drawDefender( canvas, ctx ) {
     ctx.strokeStyle = "#fff";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo( cannonX, baseY - DEFENDER_HEIGHT + 3 );
+    ctx.moveTo( cannonX, baseY - DEFENDER_HEIGHT + 3             );
     ctx.lineTo( cannonX, baseY - DEFENDER_HEIGHT - CANNON_LENGTH );
     ctx.stroke();
 }
@@ -194,7 +195,7 @@ function drawShots( ctx ) {
     shotsArray.forEach( function ( shot ) {
 
         ctx.beginPath();
-        ctx.moveTo( shot.x, shot.y );
+        ctx.moveTo( shot.x, shot.y               );
         ctx.lineTo( shot.x, shot.y + SHOT_LENGTH );
         ctx.stroke();
     });
@@ -207,9 +208,9 @@ function drawShots( ctx ) {
 function fireShot() {
 
     const shot = {
-        x: ( canvas.width * defenderLeft ) / 100 + DEFENDER_WIDTH / 2,
-        y:   canvas.height - DEFENDER_HEIGHT
-    };
+                   x: ( canvas.width * defenderLeft ) / 100 + DEFENDER_WIDTH / 2,
+                   y:   canvas.height - DEFENDER_HEIGHT
+                 };
 
     shotsArray.push( shot );
 }
@@ -232,10 +233,7 @@ function handleShotHits( canvas ) {
                    shot.y + SHOT_LENGTH >= ship.y - ALIEN_SHIP_HEIGHT / 2;
         });
 
-        if ( hitShip === undefined ) {
-
-            return true;
-        }
+        if ( hitShip === undefined ) { return true; }
 
         aliensShotDown++;
         aliensShotDownDisplay.textContent = aliensShotDown;
@@ -263,10 +261,10 @@ function handleShotHits( canvas ) {
 function gameLoop( timestamp ) {
 
     const elapsedTime = lastAnimationTime === null
-        ? 0
-        : ( timestamp - lastAnimationTime ) / 1000;
+                                            ? 0
+                                            : ( timestamp - lastAnimationTime ) / 1000;
     lastAnimationTime = timestamp;
-    alienShipSpeed += ALIEN_SHIP_ACCELERATION * elapsedTime;
+    alienShipSpeed   += ALIEN_SHIP_ACCELERATION * elapsedTime;
 
     shotsArray.forEach( function ( shot ) {
 
@@ -400,10 +398,7 @@ function handleKeydown( event, canvas, ctx ) {
  */
 function performUserAction( control, canvas, ctx ) {
 
-    if ( gameOver ) {
-
-        return;
-    }
+    if ( gameOver ) { return; }
 
     if ( control === "left" ) {
 

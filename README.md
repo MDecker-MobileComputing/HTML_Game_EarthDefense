@@ -22,6 +22,10 @@ The [wiki belonging to this repository](../../wiki) also contains some informati
 
 <br>
 
+Video showing the game: https://youtu.be/gCG2oN4P5PQ
+
+<br>
+
 ----
 
 ## License ##
