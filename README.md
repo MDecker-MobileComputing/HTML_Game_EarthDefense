@@ -14,15 +14,15 @@ Play the game online: [Earth Defense](https://mdecker-mobilecomputing.github.io/
 
 <br>
 
-The [wiki belonging to this repository](../../wiki) also contains some information.
-
-<br>
-
 ![Screenshot](screenshot.png)
 
 <br>
 
 Video showing the game: https://youtu.be/gCG2oN4P5PQ
+
+<br>
+
+The [wiki belonging to this repository](../../wiki) also contains some further information.
 
 <br>
 
